@@ -44,36 +44,38 @@ revenue = UnitPrice × Quantity × (1 − Discount)
 | `queries.sql` | All 5 SQL queries, tested against the live database |
 | `analysis.ipynb` | Loads each query into Pandas, explores the data, and produces charts |
 | `README.md` | This file |
+| `images/` | Screenshots of each query's actual output (table + chart), used below |
 
-## SQL Query Output (samples)
+## SQL Query Output Screenshots
 
-**Top 3 products by revenue:**
-| ProductName | CategoryName | total_units_sold | total_revenue |
-|---|---|---|---|
-| Côte de Blaye | Beverages | 202,234 | $53,265,895.23 |
-| Thüringer Rostbratwurst | Meat/Poultry | 199,010 | $24,623,469.23 |
-| Mishi Kobe Niku | Meat/Poultry | 200,258 | $19,423,037.50 |
+**Query 1 — Top 10 Selling Products**
 
-**Top 3 customers by revenue:**
-| CompanyName | total_orders | total_revenue |
-|---|---|---|
-| B's Beverages | 210 | $6,154,115.34 |
-| Hungry Coyote Import Store | 198 | $5,698,023.67 |
-| Rancho grande | 194 | $5,559,110.08 |
+Revenue per line item is calculated as `UnitPrice * Quantity * (1 - Discount)`, then summed per product.
 
-**Category performance (all 8 categories, sorted by revenue):**
-| CategoryName | total_revenue | revenue_per_order |
-|---|---|---|
-| Beverages | $92,163,184.18 | $6,215.48 |
-| Confections | $66,337,803.06 | $4,453.70 |
-| Meat/Poultry | $64,881,147.97 | $4,757.03 |
-| Dairy Products | $58,018,116.78 | $3,979.02 |
-| Condiments | $55,795,126.78 | $3,800.24 |
-| Seafood | $49,921,604.17 | $3,377.65 |
-| Produce | $32,701,119.88 | $2,468.57 |
-| Grains/Cereals | $28,568,530.34 | $2,053.81 |
+![Top 10 Products Table](images/query1_top_products_table.png)
+![Top 10 Products Chart](images/query1_top_products_chart.png)
 
-*(Full outputs for all 5 queries, including monthly trends and purchase frequency, are in `analysis.ipynb`, along with charts.)*
+**Query 2 — Top 10 Customers by Revenue**
+
+![Top 10 Customers Table](images/query2_top_customers_table.png)
+![Top 10 Customers Chart](images/query2_top_customers_chart.png)
+
+**Query 3 — Monthly Sales Trend (2012–2023)**
+
+![Monthly Sales Trend Table](images/query3_monthly_trend_table.png)
+![Monthly Sales Trend Chart](images/query3_monthly_trend_chart.png)
+
+**Query 4 — Best-Performing Product Categories**
+
+![Category Performance Table](images/query4_categories_table.png)
+![Category Performance Chart](images/query4_categories_chart.png)
+
+**Query 5 — Customer Purchase Frequency** (top 10 customers by order count)
+
+`avg_days_between_orders` is computed with a `LAG()` window function per customer, then averaged across each customer's order history.
+
+![Purchase Frequency Table](images/query5_purchase_frequency_table.png)
+![Purchase Frequency Chart](images/query5_purchase_frequency_chart.png)
 
 ## Key Business Insights
 
@@ -85,7 +87,7 @@ revenue = UnitPrice × Quantity × (1 − Discount)
 
 4. **High-value customers order frequently and consistently.** The customers with the most orders reorder roughly every 19–21 days on average — faster than the company-wide average gap of ~23–24 days — making them strong candidates for loyalty programs or dedicated account management.
 
-5. **Sales show a recurring seasonal pattern, not just random monthly noise.** Average revenue by calendar month (aggregated across all years) shows some months consistently outperform others, suggesting demand planning, staffing, and purchasing decisions should account for this recurring seasonal cycle rather than reacting only to the most recent month.
+5. **Sales show a recurring seasonal pattern, not just random monthly noise.** Average revenue by calendar month (aggregated across all years) shows some months consistently outperform others, suggesting demand planning, staffing, and purchasing decisions should account for this recurring seasonal cycle rather than reacting only to the most recent month's numbers.
 
 ### Suggested follow-ups
 - Build a loyalty/retention program targeting the frequent, high-order-count customer cohort.
