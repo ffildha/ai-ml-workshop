@@ -4,7 +4,7 @@
 **MUID:** fathimafildha@mulearn
 
 ## 🌐 Deployment Link
-[PASTE YOUR STREAMLIT APP URL HERE ONCE DEPLOYED]
+https://ffildha-churn-predictor.streamlit.app/
 
 ## 📋 Project Overview
 This project takes the customer churn classification model from Assignment 6 and deploys it as a live, interactive web application. Users enter a customer's profile (age, tenure, usage frequency, support calls, payment delay, spend, subscription type, etc.) and the app returns a real-time churn prediction along with the model's confidence.
