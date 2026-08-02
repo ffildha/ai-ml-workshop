@@ -4,7 +4,7 @@
 **MUID:** fathimafildha@mulearn
 
 ## 🌐 Deployment Link
-[PASTE YOUR STREAMLIT APP URL HERE ONCE DEPLOYED]
+https://ai-study-assistantboo.streamlit.app/
 
 ## 📋 Project Overview
 The **AI Study Assistant** is a web app that helps students get more value out of their study material. Paste in notes, an article, or a textbook excerpt, and the assistant can:
