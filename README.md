@@ -4,7 +4,7 @@
 **MUID:** fathimafildha@mulearn
 
 ## 🌐 Deployment Link
-[PASTE YOUR STREAMLIT APP URL HERE ONCE DEPLOYED]
+https://ffildha-pdf-rag.streamlit.app/
 
 ## 📋 Project Overview
 This app lets a user upload any PDF and have a natural conversation about its contents. Rather than the LLM answering from general training knowledge, it uses **Retrieval-Augmented Generation (RAG)**: the PDF is split into chunks, converted into embeddings, and stored in a vector database. When the user asks a question, the most relevant chunks are retrieved and given to the LLM as context, so answers are grounded in the actual document rather than hallucinated.
