@@ -63,7 +63,7 @@ def process_pdf(uploaded_file):
     return vectorstore, len(docs), len(chunks)
 
 
-def answer_question(question, vectorstore, chat_history, _key):
+def answer_question(question, vectorstore, chat_history, api_key):
     """Retrieves relevant chunks, folds prior conversation turns into the
     prompt (memory), and calls Groq to generate a grounded answer."""
     relevant_docs = vectorstore.similarity_search(question, k=TOP_K)
@@ -88,7 +88,7 @@ def answer_question(question, vectorstore, chat_history, _key):
         f"Question: {question}"
     )
 
-    llm = ChatGroq(_key=_key, model="openai/gpt-oss-120b", temperature=0.3)
+    llm = ChatGroq(api_key=api_key, model="openai/gpt-oss-120b", temperature=0.3)
     response = llm.invoke([
         SystemMessage(content=system_prompt),
         HumanMessage(content=user_prompt),
@@ -112,20 +112,20 @@ st.write(
 )
 
 try:
-    _key = st.secrets["GROQ__KEY"]
+    api_key = st.secrets["GROQ_API_KEY"]
 except (KeyError, FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
-    _key = None
+    api_key = None
 
 with st.sidebar:
     st.header("Settings")
-    if not _key:
-        _key = st.text_input("Groq  Key", type="password",
+    if not api_key:
+        api_key = st.text_input("Groq API Key", type="password",
                                  help="Get a free key at https://console.groq.com/keys")
     st.divider()
     uploaded_file = st.file_uploader("Upload a PDF", type=["pdf"])
     if uploaded_file and st.button("Process PDF", type="primary"):
-        if not _key:
-            st.error("Please enter your Groq  key first.")
+        if not api_key:
+            st.error("Please enter your Groq API key first.")
         else:
             with st.spinner("Reading, chunking, and embedding the PDF..."):
                 vectorstore, n_pages, n_chunks = process_pdf(uploaded_file)
@@ -152,8 +152,8 @@ question = st.chat_input("Ask a question about the PDF...")
 if question:
     if st.session_state.vectorstore is None:
         st.warning("Please upload and process a PDF first.")
-    elif not _key:
-        st.warning("Please enter your Groq  key in the sidebar first.")
+    elif not api_key:
+        st.warning("Please enter your Groq API key in the sidebar first.")
     else:
         st.session_state.chat_history.append({"role": "user", "content": question})
         with st.chat_message("user"):
@@ -164,7 +164,7 @@ if question:
                 try:
                     answer = answer_question(
                         question, st.session_state.vectorstore,
-                        st.session_state.chat_history, _key
+                        st.session_state.chat_history, api_key
                     )
                 except Exception as e:
                     answer = f"Error calling the LLM: {e}"
