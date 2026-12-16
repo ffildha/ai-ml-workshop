@@ -27,7 +27,7 @@ This project takes the customer churn classification model from Assignment 6 and
 - Caching the model-loading step (`@st.cache_resource` in Streamlit) is important for performance — without it, the ~200-tree Random Forest would reload from disk on every single user interaction.
 
 ## 🧩 Challenges Faced
-- *(Fill in with your own real experience once you deploy — common ones include: matching dependency versions between local and cloud environments, making sure `.pkl` model files are committed to GitHub since Streamlit Cloud only sees what's in the repo, and initial deploy taking a few minutes to build.)*
+
 
 ## 🚀 Future Improvements
 1. Add input validation (e.g. warn if `Payment Delay` is unrealistically high) to guide users toward realistic inputs.

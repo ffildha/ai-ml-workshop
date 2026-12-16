@@ -26,12 +26,12 @@ Each mode uses a distinct **system prompt** to keep the model tightly scoped to 
 - **Answer a Question:** Explicitly instructs the model to answer *only* using the provided material, and to say so if it can't answer confidently — this reduces hallucination risk, which matters a lot for a study tool a student might trust.
 
 ## 🔍 Key Observations
-- *(Fill in with your own experience once you test it — e.g. which mode gave the most useful output, how the model handled very long vs very short study material, whether it ever answered outside the provided material despite the instruction not to.)*
+
 - Constraining prompt output format (e.g. "exactly 5 questions", "no more than 12 bullet points") noticeably improves consistency across different runs and different input material.
 - Grounding the Q&A mode explicitly in the provided text (rather than the model's general knowledge) is important for trustworthiness — a study assistant that quietly answers from outside knowledge could reinforce incorrect material.
 
 ## 🧩 Challenges Faced
-- *(Fill in with your own real experience — common ones for this kind of app include: managing the API key securely (using Streamlit secrets rather than hardcoding it), keeping the free-tier rate limits in mind for testing, and choosing appropriate `max_tokens` so quiz/summary output doesn't get cut off mid-response for longer study material.)*
+
 
 ## 🚀 Future Improvements
 1. Add PDF/document upload support (extract text automatically) instead of requiring copy-paste.

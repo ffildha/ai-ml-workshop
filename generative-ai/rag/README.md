@@ -16,7 +16,7 @@ This app lets a user upload any PDF and have a natural conversation about its co
 | Chunking | `RecursiveCharacterTextSplitter` (chunk size 800, overlap 100) |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` via `HuggingFaceEmbeddings` |
 | Vector database | ChromaDB (in-memory, via `langchain-chroma`) |
-| LLM | Groq API (`openai/gpt-oss-120b`) — free tier |
+| LLM | Groq  (`openai/gpt-oss-120b`) — free tier |
 | UI / Deployment | Streamlit (deployed on Streamlit Community Cloud) |
 
 ## 🧠 Memory Implementation
@@ -28,12 +28,12 @@ Conversation memory is implemented via **`st.session_state.chat_history`**, a li
 Uploading a new PDF resets the conversation history, since old chat context wouldn't be relevant to a different document.
 
 ## 🔍 Key Observations
-- *(Fill in with your own experience — e.g. how well the model handled ambiguous follow-ups, how retrieval quality changed with different chunk sizes, whether longer PDFs needed a higher `k` in retrieval to find the right section.)*
+
 - Keeping retrieval "live" on every question (rather than only retrieving once) is important — it lets follow-up questions pull in *new* relevant chunks even if the topic shifts slightly, while memory ensures the phrasing of the question is still understood in context.
 - `all-MiniLM-L6-v2` is a small, fast embedding model well-suited to a free/low-resource deployment, though larger embedding models could improve retrieval accuracy on more nuanced documents.
 
 ## 🧩 Challenges Faced
-- *(Fill in with your own real experience — common ones for this kind of app: keeping the embedding model and vector store consistent across a Streamlit rerun using `@st.cache_resource` and `st.session_state`; making sure a newly uploaded PDF doesn't mix its chunks with a previous one in the same session; managing Groq's free-tier rate limits during testing.)*
+
 - LangChain's ecosystem has multiple overlapping packages (`langchain-community` is being deprecated in favor of standalone integration packages like `langchain-huggingface` and `langchain-chroma`) — care was needed to use the currently-maintained imports rather than fully deprecated ones.
 
 ## 🚀 Future Improvements
@@ -49,8 +49,8 @@ Uploading a new PDF resets the conversation history, since old chat context woul
 - `README.md` — This file
 
 ## ⚙️ How to Run Locally
-1. Get a free Groq API key at https://console.groq.com/keys
+1. Get a free Groq  key at https://console.groq.com/keys
 2. `pip install -r requirements.txt`
 3. `streamlit run streamlit_app.py`
-4. Paste your Groq API key into the sidebar (or set it as a Streamlit secret / environment variable)
+4. Paste your Groq  key into the sidebar (or set it as a Streamlit secret / environment variable)
 5. Upload a PDF, click **Process PDF**, then ask questions in the chat box
