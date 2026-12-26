@@ -47,4 +47,3 @@ A collection of hands-on exercises and practical implementations completed durin
 
 This repository consolidates my workshop exercises and practical exposure to Data Analysis, Machine Learning and Generative AI.
 
-These exercises serve as a foundation for my ongoing AI Engineering learning journey.
